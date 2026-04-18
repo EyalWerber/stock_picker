@@ -1,0 +1,48 @@
+find_trending_companies:
+    description: >
+      Identify trending companies in the specified topic using high-signal indicators such as funding, hiring, product growth, and market momentum.
+      Focus on structured, verifiable signals and avoid hype-driven noise.
+    expected_output: >
+      A ranked list of companies including:
+      - Company Name
+      - Sector / Category
+      - Key Signals
+      - Momentum Score (1–10)
+      - Signal Confidence
+      - Why It’s Trending
+      - Data Gaps
+    agent: trending_company_finder
+    output_file: output/trending_companies.json
+
+research_trending_companies:
+  description: >
+    Analyze the trending companies identified previously. Evaluate their financial potential, business models, scalability, and risks.
+    Incorporate macro trends and sector context.
+  expected_output: >
+    For each company:
+    - Financial Assessment
+    - Revenue Model
+    - Market Opportunity
+    - Risk Factors
+    - Investment Potential Score (1–10)
+    - Summary Insight
+  agent: financial_researcher
+  context:
+    - find_trending_companies
+  output_file: output/research_report.json
+
+pick_best_company:
+  description: >
+    Based on the financial analysis, select the most promising investment opportunities and construct a high-conviction portfolio.
+    Send a push notification to the user, with the decision and 1 sentence rationale.
+  expected_output: >
+    - Top Picks (ranked)
+    - Allocation (% per company)
+    - Investment Thesis (concise)
+    - Key Risks
+    - Time Horizon (short / mid / long term)
+    - A push notification with the best decision and a 1 sentence rationale.
+  agent: stock_picker
+  context:
+    - research_trending_companies
+  output_file: output/decision.md
